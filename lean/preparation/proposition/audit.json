@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 仅有空集，n=1 可任取一个正整数。n≥2 的任意正整数集仍可参加极小化。",
+      "clause": "positive-finite-sets",
+      "conclusion": "两个前提在统一下界的谓词内部，故 h(n) 的竞争者恰是题面所说的全部 n 元正整数集。",
+      "definitions": "Finset ℕ 表示没有重复元素的有限集合。将 Er73 的严格递增列忘掉顺序得到 A，反过来可将每个可行 A 唯一按升序列出。",
+      "dependencies": "依赖 Mathlib 的 Finset、card 和自然数零与正性的关系。此处的域不依赖附加的素数、互素或无平方因子假设。",
+      "hypotheses": "自然数中的 0 ∉ A 精确排除唯一的非正元素。A.card = n 固定元素个数且对最大元素没有大小限制。",
+      "nonvacuity": "对每个 n，取包含 1 至 n 的集合即可同时满足不含零与基数条件，因而全称下界有实际对象可约束。",
+      "quantifiers": "n 在定义 h 时先固定，之后逐一遍历所有 A。两个箭头合起来只要求满足两个前提的 A 服从计数下界，A 的选择可随 n 变化。",
+      "scope_and_credit": "正整数条件来自 Erdős 第 124 页式（5.1）前的下界 1。R. L. Graham 的署名适用于该页的最大值问题。https://users.renyi.hu/~p_erdos/1973-21.pdf#page=9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角 a=b 的约分分子为 1，重复出现只计一次。空集时笛卡尔积与像都为空，给出计数 0。",
+      "clause": "ordered-reduced-numerators",
+      "conclusion": "有限像的基数等于两个语言展示的 |Q(A)|。Er73 采用 a_j 作分子，交换笛卡尔积的两个下标保持像集相同。",
+      "definitions": "ab.1 是 a，ab.2 是 b。最大公因数正且整除 a，所以自然数商等于约分后的分子。image 将相同商合并，card 计数。",
+      "dependencies": "Mathlib 的 product、image、Nat.gcd 与自然数除法实现该定义。ProofCouncil 的 quotientSet 用 Finset.image2 表达同一双变量像。",
+      "hypotheses": "a 与 b 的正性来自 A 排除零。无需预设 a 与 b 互素，约分步骤正是用它们的最大公因数消去公共因子。",
+      "nonvacuity": "A={2,3} 时四个有序对得到 1、2、3、1，像恰有三项。这同时检验有序、对角及去重三点。",
+      "quantifiers": "对每个合格的 A，A.product A 枚举所有独立选取的 a 与 b，两个位置有次序，且所有 a=b 的选取也在定义内。",
+      "scope_and_credit": "Er73 §5 的计数对象与定理 A.1 中的 cofactor set 相同。§A.1.1 进一步把最大公因数约分对应到各素因子指数差的正部。https://arxiv.org/html/2607.09474v1#A1.Thmtheorem1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集计数为零，故此时统一下界集合仅含零。单元素集的所有计数等于一，统一下界集合为零和一。",
+      "clause": "minimum-count",
+      "conclusion": "sSup 给出最小个数这个最优值。它既是对所有合格 A 的下界，也是某个合格 A 的实际计数。",
+      "definitions": "令 t 为可行自然数基数的最小值。m 是统一下界当且仅当 m≤t，因此 sSup 的集合恰为从 0 至 t 的自然数，最大元是 t。",
+      "dependencies": "ProofCouncil 固定 Main.lean 第 8–37 行用 Nat.find 取最小的可实现上界。每个计数本身提供上界见证，而每个见证至少是某个实际计数，故该值与本目标 sSup 逐点相等。https://github.com/eth-sri/proof-council/blob/34c54beb94f7af561d7fbf9c930c3a48af93bc58/lean/Erdos539/Main.lean#L8-L37",
+      "hypotheses": "固定大小和排除零的条件都在对 A 的全称量词后。它们保证最小值与统一下界使用同一个集合族。",
+      "nonvacuity": "用从 1 到 n 的集合见证可行类非空。0 是下界，而该见证的像基数不超过 n²，令候选集合有上界。",
+      "quantifiers": "固定 n 后，候选 m 必须同时小于等于每个合格 A 的像基数。随后对这样的 m 取上确界，形成单值函数 h。",
+      "scope_and_credit": "最大统一下界的表述直接来自 Erdős 第 125 页。后续论文第 12 页用对正整数有限集取最小的等价表述。https://users.renyi.hu/~p_erdos/1973-21.pdf#page=9 https://arxiv.org/html/2607.09474v1#A1.SS1.SSS1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 或 n=1 的商在 Lean 中有总定义值。修改这两个有限前缀值不会影响自然数 atTop 的任何极限。",
+      "clause": "eventual-logarithm-domain",
+      "conclusion": "Lean 的自然数全尾部与两种题面在 n≥2 上的对数商给出相同收敛。两种语言也都明确保留对角和自然对数。",
+      "definitions": "Real.log 是实数自然对数。h n 和 n 先转换为实数，再分别取对数并相除。完整的 product 保留所有对角。",
+      "dependencies": "依赖 Mathlib 的实数对数与自然数 atTop 的最终成立语义。原文对数底数没有额外参数，换成自然对数保持比值。",
+      "hypotheses": "n≥2 时 Real.log n 为正。每个合格 A 非空且对角贡献 1，于是 h(n)≥1，分子的自然对数有定义。",
+      "nonvacuity": "每个自然数阈值 N 后均可取 n≥max(N,2)，所以正分母的尾部始终有元素，且包含任意大的 n。",
+      "quantifiers": "atTop 对每个给定误差允许一个自然数阈值，并取此阈值之后的所有 n。可把阈值提高到至少 2 而保持同一极限断言。",
+      "scope_and_credit": "式（5.1）中的 1≤i,j≤n 包含对角。定理 A.1 取 n≥2 并在同一尾部推出极限。https://users.renyi.hu/~p_erdos/1973-21.pdf#page=9 https://arxiv.org/html/2607.09474v1#A1.Thmtheorem1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正性使得夹逼时可在 n≥2 对界取实对数并除以正的 log n。优化后的上界误差为常数除以 log n 的平方根，趋于零。",
+      "clause": "limit-one-half",
+      "conclusion": "目标正向证明收敛到二分之一，给出原问的完整数值答案。否证只会排除这个确值，单凭否证无法确定另一个极限。固定文献和 Lean 解答支持正向证明。",
+      "definitions": "Filter.Tendsto 将自然数尾部映入实数二分之一的任意邻域，nhds 的参数及商的运算均在实数域。",
+      "dependencies": "正整数版完整证明在 ProofCouncil 固定 Main.lean 第 257–292 行，以固定层数的上界、普遍下界和最终成立逼近。Formal Conjectures 固定第 138–142 行是含零目标的登记占位，实际含零证明在 Kitamura 固定 FC.lean 第 282–286 行。设 h₀ 允许零、h₊ 要求正，则 h₀(n)≤h₊(n)≤h₀(n+1)。第一步是放宽取极小值的集合族，第二步从 n+1 元集合选取 n 个正数且缩小集合不增加商的种数。移位并用 log(n+1)/log n→1，可在两域之间传递极限。本站目标直接对应正整数版。https://github.com/eth-sri/proof-council/blob/34c54beb94f7af561d7fbf9c930c3a48af93bc58/lean/Erdos539/Main.lean#L257-L292 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/539.lean#L125-L142 https://github.com/KitaKen1/erdos-539-formal-conjectures/blob/79897cf9241390eb168572f4a481e29e0e64b5f7/lean/Erdos539/FC.lean#L282-L286",
+      "hypotheses": "目标是闭合 Prop。纸面上界用同一个绝对常数 C 覆盖所有 n≥2，定义中不限制正整数集的素因子种类。",
+      "nonvacuity": "上界由对每个 n≥2 都适用的构造给出，下界覆盖每个可行 A。atTop 是非平凡滤子，实数是 Hausdorff 空间，因此这里的极限值唯一。",
+      "quantifiers": "目标等价于对每个正实数误差 ε，存在自然数 N，所有 n≥N 的对数商与二分之一之差的绝对值都小于 ε。",
+      "scope_and_credit": "定理 A.1 的书面论证确定极限并给出额外的显式上界，精确 Θ 阶在这一固定版本仍未确定。题面准入核对来源及命题对应，本站的 proved 状态由固定目标的题仓正式证明回执确定。https://arxiv.org/html/2607.09474v1#A1.Thmtheorem1",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "872aa0f374158947849df2d7dfd97920e2feebc78be41bc11b9069b9d9a6c5a1",
+  "repository": "lean4human/L4H-20261214-035643-FF24-Erdos539ReducedNumeratorLogarithmicLimit",
+  "reviewer_operation": "site-review-a-yXUw30nJEr-VjDAMuLFQH7SaeYQqpLu6hPs-Ds668",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已直接核读 1973 年印本 §5 第 124–125 页，PDF 第 8–9 页。式（5.2）后先写 “It would be interesting to improve (5.2).”，下一句用 “The determination of” 引出 log h(n)/log n 的极限公式，再写 “will perhaps not be too difficult.”。前问要求改进估计，后问要求一个极限值，后问的定义、取值域和全部计数对象均来自紧邻两页。Paul Erdős 是本子问提问者。第 124 页将式（5.1）的最大值问题归给 R. L. Graham，第 125 页将式（5.2）的已有界归给 Erdős 和 Szemerédi。Erdős Problems #539 的固定索引用 “Estimate h(n)” 概述一般估计，印本是极限子问的直接出处。修订 3 的管理回读与冻结题名、双语题面、双语假设、来源说明和 Lean 输入逐字一致。原文归属为 Paul Erdős、sourceYear 1973，source 标签为 research-paper，form 和 targetRegistration.kind 均为 open-question。number-theory、additive-combinatorics 与实际方法及索引学科相符，erdos-problems 是该批集合标签。固定 arXiv:2607.09474v1 的第 11 页定理 A.1 和第 11–14 页 §A.1 给出完整正向解答，管理引文已保存 written-proof 且七位作者与论文首页相符。证明经正部差集等价、普遍平方根下界和迭代构造得到上界，再夹逼出极限。§A.2 确认 Lean 覆盖普遍下界、固定层数上界和极限，优化后显式上界由书面证明给出。用指定 KaTeX 0.19.1 严格渲染冻结稿及管理回读的实际公式，每种语言题面八处、假设三处均生成 MathML，三处定义和结论的核心公式相同。https://users.renyi.hu/~p_erdos/1973-21.pdf#page=9 https://www.erdosproblems.com/539 https://arxiv.org/html/2607.09474v1#A1.Thmtheorem1 https://arxiv.org/html/2607.09474v1#A1.SS2",
+  "source_digest": "8e7935f6788d24da45e0211551a6bb3d8c7a2cc9859bf2cf426b926db28812eb",
+  "target_id": "proposition"
+}
