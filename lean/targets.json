@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "763817e694255d964dd447a5346019549d5886ddbb907130ae1d0f16f93092eb",
-      "source": {
-        "revision": "6cddc58938611431641bf31954e07a6e09bc496a",
-        "path": "README.md",
-        "sha256": "8e7935f6788d24da45e0211551a6bb3d8c7a2cc9859bf2cf426b926db28812eb",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "A Survey of Combinatorial Theory (1973), §5, printed p. 125, the sentence and display determining the logarithmic limit immediately after equation (5.2). The positive-integer convention is on p. 124.",
-        "prior_credit": "Erdős and Endre Szemerédi obtained the bounds cited in equation (5.2). The proof of the logarithmic limit found by ProofCouncil is given by Schmitt, Gehrunger, Dekoninck, Bérczi, Kreitner, Price and Holmes in Theorem A.1 of their 2026 preprint."
-      },
       "reading": {
         "en": {
           "statement": "Let $A$ be an $n$-element set of positive integers. Reduce $a/b$ to lowest terms for every ordered pair $(a,b)$ in $A\\times A$, and collect the distinct numerators in the set\n$$\nQ(A)=\\left\\{\\frac{a}{\\gcd(a,b)}:a,b\\in A\\right\\}.\n$$\nLet $h(n)=\\min\\{|Q(A)|:A\\subseteq\\mathbb{Z}_{>0},\\ |A|=n\\}$ be the smallest possible number of these numerators. Prove that\n$$\n\\lim_{n\\to\\infty}\\frac{\\log h(n)}{\\log n}=\\frac12.\n$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什第 539 题中约分分子计数的对数增长率",
           "value": "该命题确定不同约分分子的最少种数随正整数集合大小增长的幂指数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "每个非空 A 的对角产生分子 1。空集给 h(0)=0，任意单元素正整数集给 h(1)=1。对 n 至少为 2 有 h(n) 至少为 1 且 log n 为正，Lean 对开头两项的总定义对极限无影响。",
+        "correspondence": {
+          "conclusion": "定理 A.1 给出极限二分之一。冻结目标以实数邻域中的正向收敛命题写入这个确值，命题成立即答原问。https://arxiv.org/html/2607.09474v1#A1.Thmtheorem1",
+          "correspondence": "image 对每个有序对的约分分子去重。固定 n 时，所有可行计数有可达最小值 t，统一下界集合就是自然数中的零至 t，所以上确界等于题面的最小值。正整数上的实对数商沿自然数 atTop 收敛正是题面的极限。",
+          "definitions": "原文计数 a_j 除以 gcd(a_i,a_j) 所得不同整数。全笛卡尔积上交换 i 与 j，且最大公因数对称，得到题面和 Lean 用的第一分量作分子。所有 n 元正整数集合恰对应所有含 n 项的严格递增正整数列。",
+          "hypotheses": "唯一逐集前提是 A 的元素全为正且基数为 n。0 ∉ A 在自然数有限集中等价于全为正。题面 n 至少为 2 是分母正值的尾部条件。式（5.1）的下标允许相等。",
+          "reviewer": "site-review-a-yXUw30nJEr-VjDAMuLFQH7SaeYQqpLu6hPs-Ds668",
+          "scope": "本题仅收录确定极限的独立子问。改进式（5.2）的请求和 Graham 的式（5.1）最大值问题各有自己的结论。定理 A.1 还给出匹配幂指数的两侧界并改进上界，精确渐近阶在该预印本仍开放。固定 Formal Conjectures 主声明将估计具体化为 Θ 阶，其答案和证明仍是占位。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/539.lean#L51-L68",
+          "source_statement": "Paul Erdős 在 1973 年《Problems and results on combinatorial number theory》第 5 节印本第 124 页式（5.1）设定从 1 起的严格递增整数列。第 125 页先定义 h(n)，随后在式（5.2）后的第二句提出确定 log h(n) 与 log n 之比的极限。https://users.renyi.hu/~p_erdos/1973-21.pdf#page=9"
+        },
+        "dependencies": "目标只导入 Mathlib。ProofCouncil 固定提交的 Erdos539.erdosH_log_div_log_tendsto 使用正整数有限集上的 Nat.find 最小见证，可逐点与本目标的 sSup 识别。该项目源码采用 MIT。固定 Formal Conjectures 文件及 Kitamura 含零适配的 FC.lean 均采用 Apache-2.0。适配项目中 Main.lean 的 ProofCouncil 源码明确标 MIT。预印本 v1 的发布页列 CC BY 4.0。本站须由对应题仓和 PR 的固定提交通过必需 CI，并核对同一 run 和 attempt 的证明产物与接纳回执。https://github.com/eth-sri/proof-council/blob/34c54beb94f7af561d7fbf9c930c3a48af93bc58/LICENSE https://github.com/KitaKen1/erdos-539-formal-conjectures/blob/79897cf9241390eb168572f4a481e29e0e64b5f7/LICENSE https://github.com/KitaKen1/erdos-539-formal-conjectures/blob/79897cf9241390eb168572f4a481e29e0e64b5f7/lean/Erdos539/Main.lean#L1-L7 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/LICENSE https://arxiv.org/abs/2607.09474v1",
+        "domains": "n、下界 m 及 a、b 都在自然数域。a、b 来自不含零的同一有限集，除数为正且整除分子。先取自然数基数，再把 h(n) 和 n 分别转成实数计算自然对数与实数商。",
+        "evidence": {
+          "audit_sha256": "ce36c3659393581504ae642ee881b62bd650cea4b694f6c7f2a4f9690b498c7f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "872aa0f374158947849df2d7dfd97920e2feebc78be41bc11b9069b9d9a6c5a1"
+        },
+        "nonvacuity": "每个 n 均有可行集合，例如从 1 到 n。统一下界集合含 0，并由见证的计数界于 n 的平方。所有可行计数的自然数最小值可达。自然数的 n 至少为 2 的尾部共尾且非空。",
+        "preparer": "site-publication-6cddc58938611431641bf31954e07a6e09bc496a",
+        "reviewer": "site-review-a-yXUw30nJEr-VjDAMuLFQH7SaeYQqpLu6hPs-Ds668",
+        "source_sha256": "8e7935f6788d24da45e0211551a6bb3d8c7a2cc9859bf2cf426b926db28812eb",
+        "target_digest": "763817e694255d964dd447a5346019549d5886ddbb907130ae1d0f16f93092eb"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "A Survey of Combinatorial Theory (1973), §5, printed p. 125, the sentence and display determining the logarithmic limit immediately after equation (5.2). The positive-integer convention is on p. 124.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Endre Szemerédi obtained the bounds cited in equation (5.2). The proof of the logarithmic limit found by ProofCouncil is given by Schmitt, Gehrunger, Dekoninck, Bérczi, Kreitner, Price and Holmes in Theorem A.1 of their 2026 preprint.",
+        "revision": "6cddc58938611431641bf31954e07a6e09bc496a",
+        "sha256": "8e7935f6788d24da45e0211551a6bb3d8c7a2cc9859bf2cf426b926db28812eb"
+      },
+      "state": "ready",
+      "target_digest": "763817e694255d964dd447a5346019549d5886ddbb907130ae1d0f16f93092eb"
     }
   }
 }
