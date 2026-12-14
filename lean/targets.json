@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-035643-FF24-Erdos539ReducedNumeratorLogarithmicLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "763817e694255d964dd447a5346019549d5886ddbb907130ae1d0f16f93092eb",
+      "source": {
+        "revision": "015192d0766b24ef1771f7131c7cc5f3434a2c8e",
+        "path": "README.md",
+        "sha256": "41015b5e57db8913df7a594d164e43b226d740ea5e0907bed5fa552f689d8307",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "A Survey of Combinatorial Theory (1973), §5, printed p. 125, the sentence and display determining the logarithmic limit immediately after equation (5.2). The positive-integer convention is on p. 124.",
+        "prior_credit": "Erdős and Endre Szemerédi obtained the bounds cited in equation (5.2). The proof of the logarithmic limit found by ProofCouncil is given by Schmitt, Gehrunger, Dekoninck, Bérczi, Kreitner, Price and Holmes in Theorem A.1 of their 2026 preprint."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be an $n$-element set of positive integers. Reduce $a/b$ to lowest terms for every ordered pair $(a,b)$ in $A\\times A$, and collect the distinct numerators in the set\n$$\nQ(A)=\\left\\{\\frac{a}{\\gcd(a,b)}:a,b\\in A\\right\\}.\n$$\nLet $h(n)=\\min\\{|Q(A)|:A\\subseteq\\mathbb{Z}_{>0},\\ |A|=n\\}$ be the smallest possible number of these numerators. Prove that\n$$\n\\lim_{n\\to\\infty}\\frac{\\log h(n)}{\\log n}=\\frac12.\n$$",
+          "title": "Logarithmic growth of reduced numerator counts in Erdős Problem 539",
+          "value": "The target specifies the growth exponent of the minimum, over all positive-integer sets of a given size, of the number of reduced numerators."
+        },
+        "zh": {
+          "statement": "设 $A$ 是含有 $n$ 个正整数的集合。对 $A\\times A$ 中的每个有序对 $(a,b)$，将 $a/b$ 约成最简分数。所有不同的分子组成集合\n$$\nQ(A)=\\left\\{\\frac{a}{\\gcd(a,b)}:a,b\\in A\\right\\}.\n$$\n令 $h(n)=\\min\\{|Q(A)|:A\\subseteq\\mathbb{Z}_{>0},\\ |A|=n\\}$，即这些分子可能达到的最少种数。证明\n$$\n\\lim_{n\\to\\infty}\\frac{\\log h(n)}{\\log n}=\\frac12.\n$$",
+          "title": "埃尔德什第 539 题中约分分子计数的对数增长率",
+          "value": "该命题确定不同约分分子的最少种数随正整数集合大小增长的幂指数。"
+        }
+      }
+    }
+  }
 }
